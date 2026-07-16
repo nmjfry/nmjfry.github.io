@@ -286,7 +286,7 @@
     .paper h3 {
       font-family: var(--serif);
       font-size: 1.75rem;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1.15;
       letter-spacing: -0.01em;
       color: var(--ink);
@@ -324,14 +324,14 @@
     /* Shrink marked titles to fit on one line instead of wrapping */
     @supports (font-size: 1cqi) {
       .paper > div:not(.paper-visual) { container-type: inline-size; }
-      .paper h3.fit-title { font-size: min(1.75rem, 5.5cqi); white-space: nowrap; }
+      .paper h3.fit-title { font-size: min(1.75rem, 5.35cqi); white-space: nowrap; }
     }
 
     @media (max-width: 680px) {
       .paper { grid-template-columns: 100px 1fr; gap: 1rem; }
       .paper h3 { font-size: 1.3rem; }
       @supports (font-size: 1cqi) {
-        .paper h3.fit-title { font-size: min(1.3rem, 5.5cqi); }
+        .paper h3.fit-title { font-size: min(1.3rem, 5.35cqi); }
       }
       .paper .desc { font-size: 0.9rem; }
       .paper-visual video, .paper-visual img { transform: scale(1.2); }
