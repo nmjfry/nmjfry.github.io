@@ -254,15 +254,21 @@
       border-bottom: 1px solid var(--rule);
       display: grid;
       grid-template-columns: 160px 1fr;
-      gap: 2.5rem;
-      align-items: stretch;
+      gap: 0 2.5rem;
     }
     .paper:first-of-type { border-top: 1px solid var(--rule); }
 
+    /* Thumbnail: a square beside the venue/title/authors block only */
     .paper-visual {
       position: relative;
       overflow: hidden;
+      grid-column: 1;
+      grid-row: 1;
+      aspect-ratio: 1 / 1;
+      align-self: start;
     }
+    .paper-head { grid-column: 2; grid-row: 1; align-self: start; }
+    .paper-rest { grid-column: 2; grid-row: 2; }
 
     .paper-meta {
       font-family: var(--mono);
@@ -321,18 +327,9 @@
     .paper-visual:hover video { z-index: 2; }
     .paper-visual:hover img { z-index: 0; }
 
-    /* Shrink marked titles to fit on one line instead of wrapping */
-    @supports (font-size: 1cqi) {
-      .paper > div:not(.paper-visual) { container-type: inline-size; }
-      .paper h3.fit-title { font-size: min(1.75rem, 5.35cqi); white-space: nowrap; }
-    }
-
     @media (max-width: 680px) {
-      .paper { grid-template-columns: 100px 1fr; gap: 1rem; }
+      .paper { grid-template-columns: 100px 1fr; gap: 0 1rem; }
       .paper h3 { font-size: 1.3rem; }
-      @supports (font-size: 1cqi) {
-        .paper h3.fit-title { font-size: min(1.3rem, 5.35cqi); }
-      }
       .paper .desc { font-size: 0.9rem; }
       .paper-visual video, .paper-visual img { transform: scale(1.2); }
     }
@@ -471,12 +468,14 @@
         <img src="assets/clip7_thumb.jpg" alt="Triangle Splatting SLAM">
         <video src="assets/clip7.mp4" muted playsinline loop preload="auto"></video>
       </div>
-      <div>
+      <div class="paper-head">
         <div class="paper-meta">
           <span class="venue">ECCV 2026</span>
         </div>
         <h3>Triangle Splatting SLAM</h3>
         <p class="authors"><span class="me">Nicholas Fry</span>, <a href="https://edexheim.github.io/" target="_blank" rel="noopener">Eric Dexheimer</a>, <a href="https://makezur.github.io/" target="_blank" rel="noopener">Kirill Mazur</a>, <a href="http://www.doc.ic.ac.uk/~phjk" target="_blank" rel="noopener">Paul H. J. Kelly</a>, <a href="https://www.doc.ic.ac.uk/~ajd/" target="_blank" rel="noopener">Andrew J. Davison</a></p>
+      </div>
+      <div class="paper-rest">
         <p class="desc">A SLAM system that reconstructs meshes 'on-the-fly' using differentiable triangles.</p>
         <nav class="hero-links" style="margin-top:0.75rem">
           <a href="https://nmjfry.github.io/triangle-splatting-slam/" target="_blank" rel="noopener">project page</a>
@@ -491,12 +490,14 @@
         <img src="assets/ipu3dgs_thumb.jpg" alt="Rendering 3D Gaussians on a Graph Processor" style="transform: scale(1)">
         <video src="assets/ipu3dgs.mp4" muted playsinline loop preload="auto" style="transform: scale(1)"></video>
       </div>
-      <div>
+      <div class="paper-head">
         <div class="paper-meta">
           <span class="venue">EGSR 2026</span>
         </div>
-        <h3 class="fit-title">Rendering 3D Gaussians on a Graph Processor</h3>
+        <h3>Rendering 3D Gaussians on a Graph Processor</h3>
         <p class="authors"><span class="me">Nicholas Fry</span>, <a href="https://ialzugaray.github.io/" target="_blank" rel="noopener">Ignacio Alzugaray</a>, <a href="https://www.linkedin.com/in/mark-pupilli/" target="_blank" rel="noopener">Mark Pupilli</a>, <a href="http://www.doc.ic.ac.uk/~phjk" target="_blank" rel="noopener">Paul H. J. Kelly</a>, <a href="https://www.doc.ic.ac.uk/~ajd/" target="_blank" rel="noopener">Andrew J. Davison</a></p>
+      </div>
+      <div class="paper-rest">
         <p class="desc">A 3D Gaussian rasteriser that runs entirely in the on-chip SRAM of a CGRA.</p>
         <nav class="hero-links" style="margin-top:0.75rem">
           <a href="https://nmjfry.github.io/ipu-3dgs/" target="_blank" rel="noopener">project page</a>
