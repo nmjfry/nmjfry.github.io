@@ -51,7 +51,7 @@
     a:hover { color: var(--accent); }
 
     .wrap {
-      max-width: 740px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 0 1.75rem;
       box-sizing: border-box;
@@ -321,9 +321,18 @@
     .paper-visual:hover video { z-index: 2; }
     .paper-visual:hover img { z-index: 0; }
 
+    /* Shrink marked titles to fit on one line instead of wrapping */
+    @supports (font-size: 1cqi) {
+      .paper > div:not(.paper-visual) { container-type: inline-size; }
+      .paper h3.fit-title { font-size: min(1.75rem, 5.5cqi); white-space: nowrap; }
+    }
+
     @media (max-width: 680px) {
       .paper { grid-template-columns: 100px 1fr; gap: 1rem; }
       .paper h3 { font-size: 1.3rem; }
+      @supports (font-size: 1cqi) {
+        .paper h3.fit-title { font-size: min(1.3rem, 5.5cqi); }
+      }
       .paper .desc { font-size: 0.9rem; }
       .paper-visual video, .paper-visual img { transform: scale(1.2); }
     }
@@ -468,11 +477,32 @@
         </div>
         <h3>Triangle Splatting SLAM</h3>
         <p class="authors"><span class="me">Nicholas Fry</span>, <a href="https://edexheim.github.io/" target="_blank" rel="noopener">Eric Dexheimer</a>, <a href="https://makezur.github.io/" target="_blank" rel="noopener">Kirill Mazur</a>, <a href="http://www.doc.ic.ac.uk/~phjk" target="_blank" rel="noopener">Paul H. J. Kelly</a>, <a href="https://www.doc.ic.ac.uk/~ajd/" target="_blank" rel="noopener">Andrew J. Davison</a></p>
-        <p class="desc">A dense RGB-D SLAM system that reconstructs on-the-fly triangle meshes using differentiable triangle splatting.</p>
+        <p class="desc">A SLAM system that reconstructs meshes 'on-the-fly' using differentiable triangles.</p>
         <nav class="hero-links" style="margin-top:0.75rem">
           <a href="https://nmjfry.github.io/triangle-splatting-slam/" target="_blank" rel="noopener">project page</a>
           <a href="https://arxiv.org/abs/2605.31419" target="_blank" rel="noopener">paper</a>
           <a href="https://youtu.be/ouVt5GRKilQ" target="_blank" rel="noopener">video</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="paper-visual">
+        <img src="assets/ipu3dgs_thumb.jpg" alt="Rendering 3D Gaussians on a Graph Processor" style="transform: scale(1)">
+        <video src="assets/ipu3dgs.mp4" muted playsinline loop preload="auto" style="transform: scale(1)"></video>
+      </div>
+      <div>
+        <div class="paper-meta">
+          <span class="venue">EGSR 2026</span>
+        </div>
+        <h3 class="fit-title">Rendering 3D Gaussians on a Graph Processor</h3>
+        <p class="authors"><span class="me">Nicholas Fry</span>, <a href="https://ialzugaray.github.io/" target="_blank" rel="noopener">Ignacio Alzugaray</a>, <a href="https://www.linkedin.com/in/mark-pupilli/" target="_blank" rel="noopener">Mark Pupilli</a>, <a href="http://www.doc.ic.ac.uk/~phjk" target="_blank" rel="noopener">Paul H. J. Kelly</a>, <a href="https://www.doc.ic.ac.uk/~ajd/" target="_blank" rel="noopener">Andrew J. Davison</a></p>
+        <p class="desc">A 3D Gaussian rasteriser that runs entirely in the on-chip SRAM of a CGRA.</p>
+        <nav class="hero-links" style="margin-top:0.75rem">
+          <a href="https://nmjfry.github.io/ipu-3dgs/" target="_blank" rel="noopener">project page</a>
+          <a href="https://doi.org/10.2312/sr.20261017" target="_blank" rel="noopener">paper</a>
+          <a href="https://www.youtube.com/watch?v=OHfQk9J-CAg" target="_blank" rel="noopener">talk</a>
+          <a href="https://github.com/nmjfry/ipu-3dgs" target="_blank" rel="noopener">code</a>
         </nav>
       </div>
     </div>
