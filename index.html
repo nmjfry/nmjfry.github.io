@@ -343,6 +343,8 @@
       margin-bottom: 0.9rem;
     }
     .paper .authors .me { color: var(--ink); font-style: normal; }
+    .paper .authors a, .paper .authors .me { white-space: nowrap; }   /* a name never breaks across lines */
+    .paper .authors .note { white-space: nowrap; margin-left: 0.5em; }   /* e.g. "* equal contribution", after the last author */
 
     .paper .desc {
       font-family: var(--serif);
@@ -495,6 +497,29 @@
 <section>
   <div class="wrap">
     <div class="section-label">PUBLICATIONS</div>
+
+    <div class="paper">
+      <div class="paper-visual">
+        <img src="assets/avit_thumb.jpg" alt="Active Vision Transformers" style="transform: scale(1)">
+        <video src="assets/avit.mp4" muted playsinline loop preload="auto" style="transform: scale(1)"></video>
+      </div>
+      <div class="paper-body">
+        <div class="paper-head">
+          <div class="paper-meta">
+            <span class="venue">arXiv 2026</span>
+          </div>
+          <h3>Active Vision Transformers</h3>
+          <p class="authors" style="margin-bottom:0.25rem"><span class="me">Nicholas Fry</span>*, <a href="https://www.shinjeongkim.com/" target="_blank" rel="noopener">Shinjeong Kim</a>*, <a href="https://www.linkedin.com/in/maciej-lewandowski0/" target="_blank" rel="noopener">Maciej Lewandowski</a>, <a href="https://marwan99.github.io/" target="_blank" rel="noopener">Marwan Taher</a>, <a href="https://research.manchester.ac.uk/en/persons/p.dudek/" target="_blank" rel="noopener">Piotr Dudek</a>, <a href="http://www.doc.ic.ac.uk/~phjk" target="_blank" rel="noopener">Paul H. J. Kelly</a>, <a href="https://www.doc.ic.ac.uk/~ajd/" target="_blank" rel="noopener">Andrew J. Davison</a> <span class="note">* equal contribution</span></p>
+        </div>
+        <nav class="hero-links" style="margin-top:0.75rem">
+          <a href="https://www.shinjeongkim.com/avit/" target="_blank" rel="noopener">project page</a>
+          <a href="https://arxiv.org/abs/2611.39952" target="_blank" rel="noopener">paper</a>
+          <a href="https://youtu.be/8SmHFj2sOOQ" target="_blank" rel="noopener">video</a>
+          <a href="https://github.com/nmjfry/active-vision-transformers" target="_blank" rel="noopener">code</a>
+          <a href="https://huggingface.co/Small-ML/aViT" target="_blank" rel="noopener">models</a>
+        </nav>
+      </div>
+    </div>
 
     <div class="paper">
       <div class="paper-visual">
